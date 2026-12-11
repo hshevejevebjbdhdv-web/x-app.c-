@@ -1,1 +1,453 @@
 
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030817">
+<title>X app | Xald</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #030817;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 520px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 900;
+  color: #55aaff;
+}
+
+.status {
+  color: #52e6a0;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 36px 0 24px;
+}
+
+.logo {
+  width: 220px;
+  height: 220px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, #102750, #030817 72%);
+  border: 2px solid #398cff;
+  box-shadow: 0 0 35px #087cff55;
+  overflow: hidden;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+h1 {
+  font-size: 43px;
+  margin-top: 22px;
+}
+
+h1 span {
+  color: #55aaff;
+}
+
+.creator {
+  color: #9bb7d7;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.description {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #d9e6ff;
+}
+
+.chat-title {
+  margin: 25px 0 12px;
+  color: #75baff;
+  font-size: 17px;
+}
+
+.chat {
+  height: 300px;
+  overflow-y: auto;
+  background: #091427;
+  border: 1px solid #1c355d;
+  border-radius: 19px;
+  padding: 13px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  background: #192a49;
+  line-height: 1.9;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.message.user {
+  background: #10477c;
+}
+
+.message.assistant {
+  background: #192a49;
+}
+
+.message.system {
+  background: #332b19;
+  color: #ffdf9a;
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #284b7b;
+  background: #101e35;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #8299b7;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: #087cff;
+  border-radius: 13px;
+  padding: 12px 17px;
+  font-size: 17px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.voice-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 24px 0 12px;
+}
+
+.mic {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  font-size: 29px;
+  background: linear-gradient(145deg, #168dff, #0753b5);
+  box-shadow: 0 0 25px #087cff66;
+}
+
+.mic.listening {
+  background: #df3451;
+  box-shadow: 0 0 25px #df345166;
+}
+
+.speaker {
+  background: #142c4d;
+  border: 1px solid #315783;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+.footer {
+  text-align: center;
+  color: #7188a8;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+@media(max-width:380px) {
+  .logo {
+    width: 180px;
+    height: 180px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .chat {
+    height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="brand">X app</div>
+  <div class="status">● Ready</div>
+</header>
+
+<section class="hero">
+
+  <div class="logo">
+    <img
+      src="x-app-logo-transparent.png"
+      alt="Xald original logo"
+    >
+  </div>
+
+  <h1><span>X</span> app</h1>
+
+  <div class="creator">
+    Created by Khalid (Xald)
+  </div>
+
+  <p class="description">
+    یاریدەدەرێ زیرەکێ تە
+  </p>
+
+</section>
+
+<div class="chat-title">
+  گفتوگۆ لگەل X app
+</div>
+
+<div class="chat" id="chat">
+  <div class="message assistant">
+    سلاڤ! ئەز X app ـم.
+    چەوا دشێم یارمەتییا تە بکەم؟
+  </div>
+</div>
+
+<div class="controls">
+
+  <input
+    id="message"
+    type="text"
+    placeholder="ل ڤێرە پرسیارا خو بنڤیسە..."
+    autocomplete="off"
+  >
+
+  <button onclick="sendMessage()">➤</button>
+
+</div>
+
+<div class="voice-row">
+
+  <button
+    class="mic"
+    id="mic"
+    onclick="startVoice()"
+    aria-label="Microphone"
+  >🎙️</button>
+
+  <button
+    class="speaker"
+    onclick="stopVoice()"
+    aria-label="Stop speaking"
+  >🔇</button>
+
+</div>
+
+<div class="footer">
+  X app • Created by Xald
+</div>
+
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const mic = document.getElementById("mic");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+  div.textContent = text;
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function speak(text) {
+
+  if (!("speechSynthesis" in window)) {
+    addMessage(
+      "ئەم وێبگەڕە پشتەڤانیا دەنگی نینە.",
+      "system"
+    );
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+
+  speech.lang = "ku-IQ";
+  speech.rate = 0.9;
+  speech.pitch = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function getDemoAnswer(text) {
+
+  const q = text.toLowerCase();
+
+  if (
+    q.includes("سلاڤ") ||
+    q.includes("سلام")
+  ) {
+    return "سلاڤ! بەخێرهاتی بۆ X app. چ یارمەتییەک دڤێت؟";
+  }
+
+  if (
+    q.includes("ناڤ") ||
+    q.includes("name")
+  ) {
+    return "ناڤێ من X app ـە و دروستکەرێ من Khalid (Xald) ـە.";
+  }
+
+  if (
+    q.includes("چەوا") ||
+    q.includes("چۆن")
+  ) {
+    return "دەتوانی پرسیارا خو بنڤیسی و ئەز دێ هەوڵ دەم یارمەتییا تە بکەم.";
+  }
+
+  return "پرسیارا تە گەهشت. ئەڤە وەڵاما تاقیکرنێیە؛ بۆ وەڵامدانا زیرەکییا ڕاستەقینە، پێدڤیە X app ب خزمەتگوزاریا AI پەیوەست بکەین.";
+}
+
+function sendMessage() {
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+
+  input.value = "";
+
+  const answer = getDemoAnswer(text);
+
+  setTimeout(() => {
+    addMessage(answer, "assistant");
+    speak(answer);
+  }, 400);
+}
+
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    sendMessage();
+  }
+});
+
+function startVoice() {
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    addMessage(
+      "ناسینا دەنگی ل ڤێ وێبگەڕێدا پشتەڤانی نینە. تکایە دەقێ بنڤیسە.",
+      "system"
+    );
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "ku-IQ";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  recognition.onstart = function() {
+    mic.classList.add("listening");
+  };
+
+  recognition.onend = function() {
+    mic.classList.remove("listening");
+  };
+
+  recognition.onresult = function(event) {
+
+    const result =
+      event.results[0][0].transcript;
+
+    input.value = result;
+
+    sendMessage();
+  };
+
+  recognition.onerror = function() {
+    mic.classList.remove("listening");
+
+    addMessage(
+      "کێشەیەک د ناسینا دەنگیدا ڕویدا.",
+      "system"
+    );
+  };
+
+  recognition.start();
+}
+
+function stopVoice() {
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+}
+</script>
+
+</body>
+</html>
